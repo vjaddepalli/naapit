@@ -1,0 +1,12 @@
+CREATE TABLE admin_audit (
+ id BIGINT PRIMARY KEY AUTO_INCREMENT,
+ actor_id BIGINT NOT NULL,
+ shop_id BIGINT NOT NULL,
+ action VARCHAR(12) NOT NULL,
+ reason VARCHAR(500) NOT NULL,
+ created_at TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+ FOREIGN KEY (actor_id) REFERENCES accounts(id),
+ FOREIGN KEY (shop_id) REFERENCES shops(id),
+ CHECK (action IN ('SUSPEND','REACTIVATE')),
+ INDEX shop_history (shop_id,id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
