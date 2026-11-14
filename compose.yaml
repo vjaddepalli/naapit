@@ -1,0 +1,19 @@
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: naapit
+      MYSQL_USER: naapit
+      MYSQL_PASSWORD: ${NAAPIT_DB_PASSWORD:?Set NAAPIT_DB_PASSWORD locally}
+      MYSQL_ROOT_PASSWORD: ${NAAPIT_MYSQL_ROOT_PASSWORD:?Set NAAPIT_MYSQL_ROOT_PASSWORD locally}
+    ports:
+      - "127.0.0.1:3306:3306"
+    volumes:
+      - orders:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysql -h127.0.0.1 -u$$MYSQL_USER -p$$MYSQL_PASSWORD $$MYSQL_DATABASE -e 'SELECT 1'"]
+      interval: 5s
+      timeout: 4s
+      retries: 30
+volumes:
+  orders:

@@ -1,0 +1,17 @@
+node_modules/
+dist/
+target/
+.env
+backups/
+*.sql.dump
+.expo/
+mobile/android/
+mobile/ios/
+*.jks
+*.keystore
+docs/screenshots/
+
+.env.*
+!.env.example
+*.sql.dump
+*.sql.gz
