@@ -8,7 +8,8 @@ export function Fields({ draft, edit, creating=false, errors={} }) {
   return <>
     <div className="fields customer-field">
       <label>{t('కస్టమర్ పేరు','Customer name')}<input name="customer" value={draft.customer} onChange={edit} required maxLength={100} aria-invalid={!!errors.customer}/></label>
-      <label>{t('ఫోన్ (ఐచ్ఛికం)','Phone (optional)')}<input name="phone" type="tel" maxLength={25} value={draft.phone||''} onChange={edit} aria-invalid={!!errors.phone}/></label>
+      <label>{t('ఫోన్ నంబర్','Phone number')}<input name="phone" type="tel" autoComplete="tel" pattern="[+0-9 ()-]+" required maxLength={25} value={draft.phone||''} onChange={edit} aria-invalid={!!errors.phone}/>
+        <small>{t('7 నుంచి 15 అంకెలు. దేశ కోడ్ ఐచ్ఛికం.','Enter 7-15 digits; country code is optional.')}</small></label>
     </div>
     <p className="garment">{t('దుస్తులు: బ్లౌజ్','Garment: Blouse')}</p>
     <h2>{t('కొలతలు (అంగుళాలు)','Measurements (inches)')}</h2>
@@ -16,8 +17,8 @@ export function Fields({ draft, edit, creating=false, errors={} }) {
       <input name={name} type="number" inputMode="decimal" min=".01" max="99.99" step=".01" required value={draft[name]} onChange={edit} aria-invalid={!!errors[name]}/>
     </label>)}</div>
     <div className="fields terms">
-      <label>{t('మొత్తం ధర (₹)','Quoted price (₹)')}<input name="quotedPrice" type="number" inputMode="decimal" min={draft.totalPaid??draft.advance??0} max="9999999.99" step=".01" value={draft.quotedPrice??''} onChange={edit} aria-invalid={!!errors.quotedPrice}/>
-        <small>{t('ధర తెలియకపోతే ఖాళీగా ఉంచండి.','Leave empty if the price is not yet agreed.')}</small></label>
+      <label>{t('మొత్తం ధర (₹)','Total order price (₹)')}<input name="quotedPrice" type="number" inputMode="decimal" min={draft.totalPaid??draft.advance??0} max="9999999.99" step=".01" required value={draft.quotedPrice??''} onChange={edit} aria-invalid={!!errors.quotedPrice}/>
+        <small>{t('ఆర్డర్ మొత్తం ధర తప్పనిసరిగా నమోదు చేయండి.','Enter the agreed total order price.')}</small></label>
       {creating&&<label>{t('అడ్వాన్స్ (₹)','Advance received (₹)')}<input name="advance" type="number" inputMode="decimal" min="0" max="9999999.99" step=".01" required value={draft.advance} onChange={edit} aria-invalid={!!errors.advance}/></label>}
       <label>{t('ఇచ్చే తేదీ','Delivery date')}<input name="deliveryDate" type="date" min="1000-01-01" max="9999-12-31" required value={draft.deliveryDate} onChange={edit} aria-invalid={!!errors.deliveryDate}/></label>
     </div>
@@ -53,7 +54,7 @@ export function Record({ entry,start,discard }) {
         {voiceError&&<p role="alert" className="notice error">{voiceError}</p>}
         <p id="voice-help">{t('ఈ బాక్స్‌లో కర్సర్ పెట్టి తెలుగు కీబోర్డ్ మైక్ నొక్కండి. Windowsలో Win + H ఉపయోగించండి. టైప్ లేదా పేస్ట్ చేయొచ్చు.','Tap this box and use the microphone on your Telugu keyboard. On Windows use Win + H. You can also type or paste.')}</p>
         <textarea id="transcript" rows={5} lang="te" maxLength={10000} value={input} aria-describedby="voice-help" onChange={e=>{setInput(e.target.value);sessionStorage.setItem(storageKey('input'),e.target.value);}}/>
-        <small>{t('ఉదాహరణ','Example')}: పేరు లక్ష్మి. ఛాతీ 34, నడుము 28, భుజం 14, పొడవు 15, అడ్వాన్స్ 300.</small>
+        <small>{t('ఉదాహరణ','Example')}: పేరు లక్ష్మి, ఫోన్ నంబర్ 9876543210, ఛాతీ 34, నడుము 28, భుజం 14, పొడవు 15, అడ్వాన్స్ 300, మొత్తం 1200, ఇచ్చే తేదీ 22/11/2026.</small>
         <button className="primary" disabled={!input.trim()||listening} onClick={()=>start(transcriptDraft(input))}>{t('వివరాలు సరిచూడండి','Review details')}</button>
       </div>
       <button className="outline" onClick={()=>start(blankDraft())}>{t('చేతితో వివరాలు నింపండి','Enter manually')}</button>

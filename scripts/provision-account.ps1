@@ -1,28 +1,27 @@
 param(
     [Parameter(Mandatory=$true)][string]$Email,
-    [ValidateSet('OWNER','ADMIN')][string]$Role='OWNER',
-    [string]$Maven=''
+    [ValidateSet('OWNER','ADMIN')][string]$Role='OWNER'
 )
 $ErrorActionPreference='Stop'
 $projectRoot=Split-Path $PSScriptRoot -Parent
-if (!$Maven) {
-    $command=Get-Command mvn.cmd -ErrorAction SilentlyContinue
-    if ($command) { $Maven=$command.Source }
-    else { $Maven='C:\Program Files\JetBrains\IntelliJ IDEA 2025.3.4\plugins\maven\lib\maven3\bin\mvn.cmd' }
+$python=Join-Path $projectRoot 'backend\.venv\Scripts\python.exe'
+if (!(Test-Path -LiteralPath $python)) {
+    $pythonCommand=Get-Command python -ErrorAction SilentlyContinue
+    if (!$pythonCommand) { throw 'Python not found. Install Python 3.11 or newer and add it to PATH.' }
+    $python=$pythonCommand.Source
 }
-if (!(Test-Path -LiteralPath $Maven)) { throw 'Maven not found. Pass -Maven with the full mvn.cmd path.' }
+Write-Host "Using Python: $python"
 if (!(Test-Path Env:NAAPIT_DB_PASSWORD)) {
-    $env:NAAPIT_DB_PASSWORD=[System.Net.NetworkCredential]::new('',(Read-Host 'MySQL password' -AsSecureString)).Password
+    $env:NAAPIT_DB_PASSWORD=[System.Net.NetworkCredential]::new('',(Read-Host 'PostgreSQL password' -AsSecureString)).Password
 }
 $env:NAAPIT_PROVISION_EMAIL=$Email
 $env:NAAPIT_PROVISION_ROLE=$Role
-$env:NAAPIT_PROVISION_PASSWORD=[System.Net.NetworkCredential]::new('',(Read-Host 'New account password (12+ characters, max 72 UTF-8 bytes)' -AsSecureString)).Password
+$env:NAAPIT_PROVISION_PASSWORD=[System.Net.NetworkCredential]::new('',(Read-Host 'New account password (non-empty, max 72 UTF-8 bytes)' -AsSecureString)).Password
 Push-Location (Join-Path $projectRoot 'backend')
 try {
-    & $Maven spring-boot:run '-Dspring-boot.run.arguments=--spring.main.web-application-type=none'
+    & $python -m app.cli provision
     if ($LASTEXITCODE -ne 0) { throw 'Provisioning failed. Check the error above. No password was printed.' }
 } finally {
     Pop-Location
     Remove-Item Env:NAAPIT_PROVISION_EMAIL,Env:NAAPIT_PROVISION_ROLE,Env:NAAPIT_PROVISION_PASSWORD -ErrorAction SilentlyContinue
 }
-

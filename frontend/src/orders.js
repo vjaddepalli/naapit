@@ -17,7 +17,8 @@ export function sampleDraft(now = new Date(), id = newDraftId()) {
   const tomorrow = new Date(Date.UTC(part('year'), part('month') - 1, part('day') + 1));
   return {
     id, customer: 'లక్ష్మి', garment: 'బ్లౌజ్',
-    bust: '34', waist: '28', shoulder: '14', length: '15', advance: '300',
+    phone: '9000000000', bust: '34', waist: '28', shoulder: '14', length: '15',
+    advance: '300', quotedPrice: '1200',
     deliveryDate: tomorrow.toISOString().slice(0, 10),
   };
 }

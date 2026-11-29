@@ -11,9 +11,14 @@ export function validate(d,creating=true){
   const errors={};
   if(!d.customer?.trim()||d.customer.length>100)errors.customer=true;
   for(const key of ['bust','waist','shoulder','length'])if(!/^\d{1,2}(\.\d{1,2})?$/.test(String(d[key]))||Number(d[key])<=0)errors[key]=true;
-  for(const key of creating?['advance','quotedPrice']:['quotedPrice'])if(!(key==='quotedPrice'&&(d[key]===''||d[key]==null))&&!/^\d{1,7}(\.\d{1,2})?$/.test(String(d[key])))errors[key]=true;
+  for(const key of creating?['advance','quotedPrice']:['quotedPrice']){
+    if(!/^\d{1,7}(\.\d{1,2})?$/.test(String(d[key])))errors[key]=true;
+  }
   if(!/^\d{4}-\d{2}-\d{2}$/.test(d.deliveryDate)||Number(d.deliveryDate.slice(0,4))<1000||!Number.isFinite(Date.parse(d.deliveryDate+'T00:00:00Z'))||new Date(d.deliveryDate+'T00:00:00Z').toISOString().slice(0,10)!==d.deliveryDate)errors.deliveryDate=true;
-  if(d.phone&&!/^[+0-9 ()-]{0,25}$/.test(d.phone))errors.phone=true;
+  const phone=String(d.phone||''),digits=phone.replace(/\D/g,'');
+  if(!/^[+0-9 ()-]{1,25}$/.test(phone)||digits.length<7||digits.length>15
+    ||phone.includes('+')&&!phone.trimStart().startsWith('+')
+    ||(phone.match(/\+/g)||[]).length>1)errors.phone=true;
   if(d.quotedPrice!==''&&d.quotedPrice!=null&&Number(d.quotedPrice)<Number(creating?d.advance:d.totalPaid))errors.quotedPrice=true;
   return errors;
 }

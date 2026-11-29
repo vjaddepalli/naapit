@@ -20,6 +20,8 @@ assert.equal((await a.raw('/shop',{method:'PUT',headers:{'Content-Type':'applica
 const draft={...sampleDraft(),customer:'Fictional M2 '+randomUUID().slice(0,8),phone:'+91 90000 12345',advance:'500.00',quotedPrice:'1200.00',confirmed:true};
 await a.json('/orders',{...draft,confirmed:false},'POST',400);
 await a.json('/orders',{...draft,shopId:meB.shop.id},'POST',400);
+await a.json('/orders',{...draft,phone:''},'POST',400);
+await a.json('/orders',{...draft,quotedPrice:null},'POST',400);
 const [one,two]=await Promise.all([a.json('/orders',draft,'POST'),a.json('/orders',draft,'POST')]);
 assert.deepEqual(one,two);assert.equal(Number(one.totalPaid),500);
 let order=one;
@@ -64,12 +66,7 @@ const raced=await Promise.all(requests);
 assert.deepEqual(raced.map(r=>r.status).sort(),[200,400]);
 const raceFinal=await a.json('/orders/'+race.id);
 assert.equal(Number(raceFinal.totalPaid),900);assert.equal((await a.json('/orders/'+race.id+'/payments')).length,2);
-const unknown=await a.json('/orders',{...draft,id:randomUUID(),customer:'Fictional unknown quote',quotedPrice:null,advance:'100'},'POST');
-assert.equal(unknown.quotedPrice,null);assert.equal(Number(unknown.totalPaid),100);
-await a.json('/orders/'+unknown.id+'/payments',{requestId:randomUUID(),amount:'1',method:'CASH'},'POST',400);
-const cancelled=await a.json('/orders/'+unknown.id+'/status',{version:unknown.version,status:'CANCELLED'},'POST');
-assert.ok((await a.json('/orders?status=CANCELLED')).some(o=>o.id===cancelled.id));
 await a.json('/auth/logout',undefined,'POST',204);
 assert.equal((await a.raw('/orders')).status,401);
-console.log('PASS: real authenticated API: setup, two-shop isolation, admin denial, CSRF, duplicate create, search, stale edits, delivery with ₹700 due, final payment, idempotent retry, concurrent overpayment prevention, unknown quote, history and sign-out.');
+console.log('PASS: real authenticated API: setup, two-shop isolation, admin denial, CSRF, required phone and quote, duplicate create, search, stale edits, delivery with ₹700 due, final payment, idempotent retry, concurrent overpayment prevention, history and sign-out.');
 

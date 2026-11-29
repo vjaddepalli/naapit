@@ -1,11 +1,11 @@
 # NaapIt Android — Milestone 3
 
-The Expo app lives in `mobile/`. It uses the existing Spring Boot API, owner accounts and MySQL orders. There is no separate mobile database and no M3 schema migration. The original parser now lives in `shared/transcript.js`; web and Android import that same implementation.
+The Expo app lives in `mobile/`. It uses the Python API, owner accounts and PostgreSQL orders. There is no separate mobile database. The original parser lives in `shared/transcript.js`; web and Android import that same implementation.
 
 ## Requirements
 
 - Node 24.3+ (24.x) and npm are recommended; tested with Node 24.14. SDK 58 also supports Node 22.13+ (22.x).
-- Existing M2 API/MySQL and an already provisioned owner. Follow the root README to provision accounts and explicitly map legacy rows.
+- The PostgreSQL API and an already provisioned owner. Follow the root README to provision accounts.
 - For a local Android development build: Android Studio, its SDK/platform tools, the JDK required by the generated Gradle project, and either a connected phone with USB debugging or a running emulator. Use the current [Expo local Android setup](https://docs.expo.dev/guides/local-app-development/).
 - Keep the entire NaapIt directory together: Metro needs the sibling `shared/` directory. Do not copy only `mobile/`.
 
@@ -13,7 +13,7 @@ SDK 58.0.24 and its compatible React Native 0.88.1 dependencies are locked in `m
 
 ## Local USB/emulator run
 
-Start MySQL and the API as described in README, then the existing Vite web app. The API can keep listening on 127.0.0.1:8080. Use a dedicated fictional test shop for acceptance checks.
+Start PostgreSQL and the API as described in README, then the existing Vite web app. The API can keep listening on 127.0.0.1:8080. Use a dedicated fictional test shop for acceptance checks.
 
 Connect the phone or start an emulator. In PowerShell, with Android platform-tools on PATH:
 
@@ -46,7 +46,7 @@ For an HTTPS pilot, set EXPO_PUBLIC_API_URL to your real HTTPS API origin, remov
 
 ## Session, draft and retry behaviour
 
-The app uses the existing Spring Security session and CSRF endpoints. `expo/fetch` sends the session cookie explicitly, with its automatic cookie jar disabled. Session rotation is saved through Expo SecureStore. Credentials are used only for login; passwords are never persisted. Sessions still expire after the server's inactivity timeout or restart.
+The app uses the API session and CSRF endpoints. `expo/fetch` sends the session cookie explicitly, with its automatic cookie jar disabled. Session rotation is saved through Expo SecureStore. Credentials are used only for login; passwords are never persisted. Sessions still expire after the server's inactivity timeout or restart.
 
 SecureStore holds account/server-scoped drafts and pending requests. Large Unicode drafts are split into small chunks with a manifest committed last. A failed write prevents a new request from being sent. There is no background offline sync; retries are explicit. On uncertain results the exact payload, draft/payment ID and destination are retained, including across process restart. Resolve a pending save before another write or normal sign-out. Validation/conflict failures allow discarding the rejected request and reloading before editing. Server version checks remain authoritative.
 
@@ -63,7 +63,7 @@ cd ../frontend
 npm test
 npm run build
 cd ../backend
-mvn package
+python -m unittest discover -s tests
 ```
 
 From the project root, set the dedicated fictional-account environment variables documented in README, plus NAAPIT_WEB_URL and the Playwright/Chrome paths. With the API and Vite running:

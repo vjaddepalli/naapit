@@ -1,6 +1,6 @@
 # NaapIt
 
-NaapIt is a Telugu-first, voice-assisted order book for independent tailoring shops. This repository contains an MVP for blouse orders, a responsive tailor web app, an Android-first Expo app, and a platform admin dashboard. All surfaces use one Spring Boot API and MySQL database.
+NaapIt is a Telugu-first, voice-assisted order book for independent tailoring shops. This repository contains an MVP for blouse orders, a responsive tailor web app, an Android-first Expo app, and a platform admin dashboard. All surfaces use one Python API and PostgreSQL database.
 
 ## Current status
 
@@ -12,22 +12,22 @@ The web app has a browser speech recognition button, keyboard dictation and manu
 
 - Shop-owner sign-in, first-time shop setup, Telugu/English preference, sign-out and session recovery.
 - New order by typed text, keyboard dictation or the web microphone. Original transcript and extracted fields remain visible and editable on Review. A draft can be discarded, and a confirmed draft ID prevents duplicate order creation.
-- Blouse measurements in inches, customer name and optional phone, notes, quote, advance and due date. Today groups active orders using Asia/Kolkata. Search by name, phone or order number, filter by status/date and view history.
+- New orders require a customer phone number, blouse measurements in inches, agreed total price, advance and due date; notes are optional. Phone number and total price must also be present when saving an order edit. Voice parsing recognizes phone labels and the Telugu “మొత్తం” / “motham” total-price label. Today groups active orders using Asia/Kolkata. Search by name, phone or order number, filter by status/date and view history.
 - Edit and reschedule orders with optimistic version checks. Received → In progress → Ready → Delivered, plus cancellation of active orders. Delivered and cancelled orders remain in history.
-- Decimal payment ledger for money collected outside the app. Shows quote, advance, payment history, total paid and balance. Idempotent payment requests and transactional locking prevent duplicate retries and concurrent overpayment. Unknown legacy quotes produce an unknown balance.
-- Platform admin dashboard at /admin. Search shops, see status and registration date, suspend or reactivate with confirmation and reason, and view audit history. Admin endpoints enforce roles server-side and do not expose customer order details. The dashboard currently displays up to 100 shops and the latest 100 audit entries; period-based sign-up counts remain to be built.
-- Flyway migrations V1–V4 preserve legacy order values. Legacy rows remain inaccessible to owners until explicitly assigned to the correct shop.
+- Decimal payment ledger for money collected outside the app. Shows quote, advance, payment history, total paid and balance. Idempotent payment requests and transactional locking prevent duplicate retries and concurrent overpayment. Legacy orders without a quote retain an unknown balance; new orders require a total price.
+- Platform admin dashboard at /admin. Search shops, create shops with ready-to-use owner accounts, see status and registration date, suspend or reactivate with confirmation and reason, and review status-change audit history. Admins set the owner's initial password; no invitation email is sent. Admin endpoints enforce roles server-side and do not expose customer order details. The dashboard currently displays up to 100 shops and the latest 100 audit entries; period-based sign-up counts remain to be built.
+- Versioned PostgreSQL migrations create the API schema.
 
 ## Stack and structure
 
 | Area | Technology / location |
 | --- | --- |
-| API | Java 17+, Spring Boot, Spring Security, JDBC, Flyway in backend/ |
-| Data | MySQL 8.0.16+ |
+| API | Python 3.11+, FastAPI, Psycopg, Alembic in backend/ |
+| Data | PostgreSQL 16+ |
 | Web | React 19, Vite in frontend/ |
 | Android | Expo React Native in mobile/ |
 | Shared parser | shared/transcript.js, used by web and mobile |
-| Tests | backend/src/test, scripts/ and mobile/test/ |
+| Tests | backend/tests, scripts/ and mobile/test/ |
 | Operations | docs/ and PowerShell provisioning scripts |
 
 Authentication uses BCrypt password hashes, server-side sessions and CSRF protection. The mobile client stores session material with Expo SecureStore. The server derives shop identity from the signed-in account and checks suspension on protected requests. Do not commit API keys, passwords, customer data, backups or signing keys.
@@ -41,40 +41,72 @@ git clone --branch develop https://github.com/vjaddepalli/naapit.git
 cd naapit
 ~~~
 
-Requirements: MySQL 8.0.16+, Java 17+, Maven, and Node 24.3+ (24.x recommended for Expo). The API and web have been tested locally on Windows with MySQL 8.0, Java 25 and Node 24. Internet is needed to install dependencies.
+For component-specific setup, see the [backend README](backend/README.md) and
+[frontend README](frontend/README.md). To run the database, API and web app in
+containers, see the [Docker README](DOCKER_README.md).
 
-For a new disposable local database, create it in MySQL Workbench or the MySQL CLI:
+Requirements: PostgreSQL 16+, Python 3.11+, and Node 24.3+ (24.x recommended for Expo). Internet is needed to install dependencies.
 
-~~~sql
-CREATE DATABASE naapit_dev CHARACTER SET utf8mb4;
-~~~
-
-For an existing original NaapIt database, stop the old API, back it up and read [database upgrade and legacy assignment](docs/database-upgrade.md) first. Do not enable Flyway baselining unless the legacy schema has been checked. Never point tests at a real shop database.
-
-### Configure and provision accounts on Windows
-
-Open PowerShell in the repository root. Replace the database username and URL if needed. The scripts prompt for the new account passwords and do not print them. Passwords must have 12 or more characters and at most 72 UTF-8 bytes.
+For a disposable local PostgreSQL database, use the included Compose service:
 
 ~~~powershell
-$env:NAAPIT_DB_URL = 'jdbc:mysql://127.0.0.1:3306/naapit_dev'
-$env:NAAPIT_DB_USER = 'root'
-$env:NAAPIT_DB_PASSWORD = [System.Net.NetworkCredential]::new('', (Read-Host 'MySQL password' -AsSecureString)).Password
-
-.\scripts\provision-account.ps1 -Email 'owner@example.test'
-.\scripts\provision-account.ps1 -Email 'admin@example.test' -Role ADMIN
+$env:NAAPIT_DB_PASSWORD = [System.Net.NetworkCredential]::new('', (Read-Host 'Choose a PostgreSQL password' -AsSecureString)).Password
+$env:NAAPIT_DB_URL = 'postgresql://127.0.0.1:5432/naapit'
+$env:NAAPIT_DB_USER = 'naapit'
+docker compose up -d db
 ~~~
 
-The scripts require Maven. If it is not on PATH, pass -Maven with the full path to mvn.cmd. The account passwords are chosen during provisioning; these email addresses are fictional examples, not pre-created accounts. Provisioning is an offline command and refuses to overwrite existing accounts. On a fresh database, Flyway creates tables during the first provisioning run.
+Alternatively, copy `.env.example` to `.env` in the repository root and set
+the database password there. Compose and the backend both read this file; it
+is ignored by Git. The backend accepts either a `NAAPIT_DB_URL` PostgreSQL URL
+or individual `NAAPIT_DB_HOST`, `NAAPIT_DB_PORT`, `NAAPIT_DB_NAME`,
+`NAAPIT_DB_USER` and `NAAPIT_DB_PASSWORD` settings.
+
+This is a fresh application setup: PostgreSQL migrations create the schema, and no customer or order data is seeded from JSON or other files. Never point tests at a real shop database.
+
+### Admin login and account setup on Windows
+
+On a fresh database, the Alembic migrations create a POC admin account:
+
+~~~powershell
+Email:    admin@example.test
+Password: 1234
+~~~
+
+These shared credentials are for local POC use only. Do not expose this account
+or deployment to the public internet; remove or replace the fixed seed with a
+unique, strong admin credential before any public deployment. If
+`admin@example.test` already exists, the migration preserves that account and
+does not reset its password or role.
+
+After signing in at `/admin`, use **Add shop and owner** to create shops and
+their owner accounts through the UI. Set the owner's initial password there
+and share it securely; no invitation email is sent. To add other accounts,
+the provisioning script prompts for a password and does not print it:
+
+~~~powershell
+.\scripts\provision-account.ps1 -Email 'another-admin@example.test' -Role ADMIN
+~~~
+
+Passwords must be non-empty and at most 72 UTF-8 bytes. The script refuses to
+overwrite existing accounts. It can also provision a standalone owner, who
+completes shop setup at first sign-in.
 
 ### Start the API and web app
 
-In the same terminal with database environment variables:
+With the database configured in the repository-root `.env` file or in the
+process environment:
 
 ~~~powershell
 cd backend
-mvn package
-java -jar target/order-book-0.1.0.jar
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m uvicorn app.main:app --app-dir src --host 127.0.0.1 --port 8080 --no-access-log
 ~~~
+
+If Windows Application Control blocks database driver binaries, follow the
+Windows-specific workaround in the [backend README](backend/README.md).
 
 In another terminal:
 
@@ -84,9 +116,13 @@ npm ci
 npm run dev
 ~~~
 
-Open http://localhost:5173 and sign in as the owner. On first use enter a shop name and choose a language. Admins can sign in at http://localhost:5173/admin. The Vite dev server proxies /api to the loopback API on port 8080. Existing orders with NULL shop_id need explicit mapping before they appear; see docs/database-upgrade.md.
+Open http://localhost:5173 and sign in as an owner. An owner provisioned
+directly through the script enters a shop name and chooses a language at first
+sign-in. Sign in to http://localhost:5173/admin using the POC credentials above
+to add shops and owners. The Vite dev server proxies /api to the loopback API
+on port 8080.
 
-For other operating systems, provision using the Java JAR with --spring.main.web-application-type=none and the NAAPIT_PROVISION_EMAIL, NAAPIT_PROVISION_ROLE and NAAPIT_PROVISION_PASSWORD environment variables. Clear the password variable immediately afterward. See backend/src/main/java/in/naapit/Provisioning.java for the validation and environment names. Do not pass a password on a command line or commit it to a file.
+For other operating systems, run `python -m app.cli provision` from `backend/` with `NAAPIT_PROVISION_EMAIL`, `NAAPIT_PROVISION_ROLE` and `NAAPIT_PROVISION_PASSWORD` set in the process environment. Clear the password variable immediately afterward. The command validates inputs and never prints the password. Do not pass a password on a command line or commit it to a file.
 
 ### Android development build
 
@@ -101,7 +137,7 @@ cd frontend
 npm test
 npm run build
 cd ../backend
-mvn package
+python -m unittest discover -s tests
 cd ../mobile
 npm test
 npm run export
@@ -129,7 +165,7 @@ Review the transcript and every field, add a delivery date, confirm and save. On
 - Physical Android acceptance and hosted HTTPS verification are pending. The natural conversational speech extraction requested for NaapIt still needs implementation and real-device testing.
 - The admin UI needs browser-level testing, pagination and period-based sign-up reporting. There is no public registration or password reset UI.
 - Sessions and the login rate limit are in memory. API restart requires sign-in; multi-instance deployment needs shared sessions and rate limiting.
-- For a private HTTPS pilot, serve the web app and /api under the same HTTPS origin, proxy to the loopback API, set NAAPIT_COOKIE_SECURE=true, use a dedicated MySQL account, keep database/backups private, and avoid logging request bodies. See the database upgrade guide for backup/restore and mapping.
+- For a private HTTPS pilot, serve the web app and /api under the same HTTPS origin, proxy to the loopback API, set NAAPIT_COOKIE_SECURE=true, use a dedicated PostgreSQL account, keep database/backups private, and avoid logging request bodies.
 
 ## Collaboration
 

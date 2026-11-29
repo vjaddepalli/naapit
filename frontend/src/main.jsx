@@ -26,7 +26,7 @@ function Workspace({session,onSession,onLogout}) {
   async function save(){
     if(saving.current)return;saving.current=true;setBusy(true);
     try{update({...entry,pending:true});const result=await confirmOrder(entry.draft,true);update(null);sessionStorage.removeItem(storageKey('input'));setSaved(result);go('orders');}
-    catch(f){if(f.status===400){update({...entry,pending:false});setFields(f.fields);setError(t('పేరు, కొలతలు, ధర, అడ్వాన్స్ మరియు తేదీ సరిచూడండి.','Check the name, measurements, quote, advance and date.'));}
+    catch(f){if(f.status===400){update({...entry,pending:false});setFields(f.fields);setError(t('పేరు, ఫోన్ నంబర్, కొలతలు, మొత్తం ధర, అడ్వాన్స్ మరియు తేదీ సరిచూడండి.','Check the name, phone number, measurements, total price, advance and date.'));}
       else setError(t('సేవ్ అయిందో తెలియలేదు. ఇదే ఆర్డర్‌ను మళ్లీ ప్రయత్నించండి.','The save result is uncertain. Retry this same order.'));}
     finally{saving.current=false;setBusy(false);}
   }

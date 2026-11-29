@@ -55,6 +55,13 @@ function PaymentSummary({ order }) {
   </section>;
 }
 
+function paymentMethodLabel(method,t) {
+  if(method==='CASH')return t('నగదు','Cash');
+  if(method==='UPI')return 'UPI';
+  if(method==='OTHER')return t('ఇతర','Other');
+  return t('నమోదు కాలేదు','Not recorded');
+}
+
 function Payments({ order,onUpdated,busy,setBusy }) {
   const t=useT();
   const key=storageKey('payment.'+order.id);
@@ -77,10 +84,10 @@ function Payments({ order,onUpdated,busy,setBusy }) {
   const canPay=order.quotedPrice!=null&&balance(order)>0&&order.status!=='CANCELLED';
   return <section className="paper payments"><h2>{t('అందిన డబ్బు','Payments received')}</h2>
     {historyError?<p role="alert">{t('చెల్లింపుల జాబితా తెరవలేకపోయాం.','Could not load payment history.')}<button className="secondary" onClick={()=>setAttempt(n=>n+1)}>{t('మళ్లీ ప్రయత్నించండి','Retry history')}</button></p>:history===null?<p role="status">{t('తెరుస్తున్నాం…','Loading…')}</p>:history.length===0?<p>{t('ఇంకా చెల్లింపులు లేవు.','No payments yet.')}</p>:
-      <ul className="payment-list">{history.map(p=><li key={p.id}><strong>{rupees(p.amount)}</strong><span>{p.kind==='LEGACY_ADVANCE'?t('పాత అడ్వాన్స్','Legacy advance'):p.kind==='ADVANCE'?t('అడ్వాన్స్','Advance'):t('చెల్లింపు','Payment')} · {p.method}</span>
+      <ul className="payment-list">{history.map(p=><li key={p.id}><strong>{rupees(p.amount)}</strong><span>{p.kind==='LEGACY_ADVANCE'?t('పాత అడ్వాన్స్','Legacy advance'):p.kind==='ADVANCE'?t('అడ్వాన్స్','Advance'):t('చెల్లింపు','Payment')} · {t('చెల్లింపు విధానం','Payment method')}: {paymentMethodLabel(p.method,t)}</span>
         <small>{p.recordedAt?new Intl.DateTimeFormat('en-IN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kolkata'}).format(new Date(p.recordedAt))+' IST':t('అసలు తేదీ తెలియదు','Original date unknown')}</small>{p.note&&<p className="pre-wrap">{p.note}</p>}</li>)}</ul>}
     {notice&&<p role="status" className="notice success">{notice}</p>}{error&&<p role="alert" className="notice error">{error}</p>}
-    {pending?<div className="confirmation-box"><p>{t('నమోదు చేయాల్సిన మొత్తం','Pending payment')}: {rupees(pending.amount)} · {pending.method}</p><button className="primary" disabled={busy} onClick={()=>save(pending)}>{t('అదే చెల్లింపును మళ్లీ ప్రయత్నించండి','Retry this payment')}</button></div>:canPay?<form onSubmit={e=>{e.preventDefault();if(confirmed)save();}}>
+    {pending?<div className="confirmation-box"><p>{t('నమోదు చేయాల్సిన మొత్తం','Pending payment')}: {rupees(pending.amount)} · {t('చెల్లింపు విధానం','Payment method')}: {paymentMethodLabel(pending.method,t)}</p><button className="primary" disabled={busy} onClick={()=>save(pending)}>{t('అదే చెల్లింపును మళ్లీ ప్రయత్నించండి','Retry this payment')}</button></div>:canPay?<form onSubmit={e=>{e.preventDefault();if(confirmed)save();}}>
       <p className="intro">{t('బయట అందుకున్న డబ్బును మాత్రమే ఇక్కడ నమోదు చేయండి.','Record money you have already received outside this app.')}</p>
       <fieldset className="fields" disabled={busy}>
         <label>{t('అందిన మొత్తం (₹)','Amount received (₹)')}<input name="amount" type="number" inputMode="decimal" min=".01" max={balance(order)} step=".01" value={form.amount} onChange={edit} required/></label>

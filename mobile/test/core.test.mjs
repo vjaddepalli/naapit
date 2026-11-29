@@ -7,8 +7,8 @@ import {createClient} from '../src/client.mjs';
 import {createVaultStorage} from '../src/secure-vault.mjs';
 const memory=()=>{const values=new Map();return {get:async k=>values.get(k),set:async(k,v)=>values.set(k,v)};};
 test('same Telugu parser, editable measurement, missing date remains empty',()=>{
- const id=randomUUID(),draft={...blank(id),...transcriptDraft('పేరు లక్ష్మి. ఛాతీ 34, నడుము 28, భుజం 14, పొడవు 15, అడ్వాన్స్ 300.',id)};
- assert.equal(draft.customer,'లక్ష్మి');assert.equal(draft.bust,'34');assert.equal(draft.deliveryDate,'');assert.ok(validate(draft).deliveryDate);
+ const id=randomUUID(),draft={...blank(id),...transcriptDraft('పేరు లక్ష్మి, ఫోన్ నంబర్ 9876543210, ఛాతీ 34, నడుము 28, భుజం 14, పొడవు 15, అడ్వాన్స్ 300, మొత్తం 1200.',id)};
+ assert.equal(draft.customer,'లక్ష్మి');assert.equal(draft.phone,'9876543210');assert.equal(draft.bust,'34');assert.equal(draft.quotedPrice,'1200');assert.equal(draft.deliveryDate,'');assert.ok(validate(draft).deliveryDate);
  draft.bust='35.5';draft.deliveryDate='2031-06-19';assert.deepEqual(validate(draft),{});assert.equal(createBody(draft).id,id);assert.equal(createBody(draft).bust,'35.5');
 });
 test('India day boundary, decimal validation and delivered balance',()=>{

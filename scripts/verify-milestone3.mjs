@@ -13,8 +13,8 @@ const transport=async(url,options)=>{const r=await fetch(url,options);if(losePay
 const options={base:process.env.NAAPIT_BASE_URL||'http://127.0.0.1:8080/api',fetcher:transport,storage};
 let mobile=createClient(options),owner=await mobile.login(process.env.NAAPIT_TEST_EMAIL,process.env.NAAPIT_TEST_PASSWORD);
 await mobile.request('/shop',{name:'Fictional mobile interoperability',language:'en',version:owner.shop.version},'PUT');
-const id=randomUUID(),draft={...blank(id),...transcriptDraft('పేరు లక్ష్మి. ఛాతీ 34, నడుము 28, భుజం 14, పొడవు 15, అడ్వాన్స్ 300.',id)};
-assert.equal(draft.customer,'లక్ష్మి');draft.customer+=' '+id.slice(0,8);draft.bust='35.5';draft.quotedPrice='1200';draft.advance='500';draft.deliveryDate='2031-06-19';
+const id=randomUUID(),draft={...blank(id),...transcriptDraft('పేరు లక్ష్మి, ఫోన్ నంబర్ 9000012345, ఛాతీ 34, నడుము 28, భుజం 14, పొడవు 15, అడ్వాన్స్ 300, మొత్తం 1200.',id)};
+assert.equal(draft.customer,'లక్ష్మి');assert.equal(draft.phone,'9000012345');assert.equal(draft.quotedPrice,'1200');draft.customer+=' '+id.slice(0,8);draft.bust='35.5';draft.quotedPrice='1200';draft.advance='500';draft.deliveryDate='2031-06-19';
 const [saved,retried]=await Promise.all([mobile.request('/orders',createBody(draft),'POST'),mobile.request('/orders',createBody(draft),'POST')]);assert.deepEqual(saved,retried);
 const browser=await chromium.launch({headless:true,executablePath:process.env.NAAPIT_CHROME||undefined});
 try{
