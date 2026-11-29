@@ -1,6 +1,10 @@
 node_modules/
 dist/
 target/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
 .env
 backups/
 *.sql.dump

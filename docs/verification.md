@@ -39,7 +39,7 @@ Screenshots: [desktop](screenshots/desktop-order.png), [phone width](screenshots
 
 ## Remaining acceptance gate
 
-Back up and upgrade using the README and database-upgrade guide. Restart the backend and frontend. From the project root run:
+Start PostgreSQL and the backend using the current README instructions. Restart the backend and frontend. From the project root run:
 
 ```powershell
 node scripts/verify-orders.mjs

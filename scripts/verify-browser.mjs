@@ -28,10 +28,12 @@ try{
     await page.getByRole('button',{name:/^(Save settings|సేవ్ చేయండి)$/}).click();
   }
   await page.getByRole('button',{name:'New order',exact:true}).first().click();
-  await page.locator('#transcript').fill('పేరు లక్ష్మి. ఛాతీ 34, నడుము 28, భుజం 14, పొడవు 15, అడ్వాన్స్ 300.');
+  await page.locator('#transcript').fill('పేరు లక్ష్మి, ఫోన్ నంబర్ 9000012345, ఛాతీ 34, నడుము 28, భుజం 14, పొడవు 15, అడ్వాన్స్ 300, motham 1200, ఇచ్చే తేదీ 19/06/2031.');
   await page.getByRole('button',{name:'Review details',exact:true}).click();
   await page.getByText('Original input',{exact:true}).waitFor();
   assert.equal(await named(page,'customer').inputValue(),'లక్ష్మి');
+  assert.equal(await named(page,'phone').inputValue(),'9000012345');
+  assert.equal(await named(page,'quotedPrice').inputValue(),'1200');
   const customer='Fictional browser '+randomUUID().slice(0,8);
   await named(page,'customer').fill(customer);await named(page,'bust').fill('35.5');
   await named(page,'advance').fill('500');await named(page,'quotedPrice').fill('1200');await named(page,'deliveryDate').fill('2031-06-19');

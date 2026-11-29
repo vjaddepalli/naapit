@@ -1,0 +1,41 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      NAAPIT_DB_HOST: db
+      NAAPIT_DB_PORT: "5432"
+      NAAPIT_DB_NAME: naapit
+      NAAPIT_DB_USER: naapit
+      NAAPIT_DB_PASSWORD: ${NAAPIT_DB_PASSWORD:?Set NAAPIT_DB_PASSWORD in the root .env file}
+      NAAPIT_DB_SSLMODE: disable
+      NAAPIT_AUTO_MIGRATE: "true"
+      NAAPIT_COOKIE_SECURE: "false"
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/docs', timeout=2).read()"
+      interval: 10s
+      timeout: 4s
+      retries: 10
+      start_period: 20s
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    ports:
+      - "127.0.0.1:${NAAPIT_WEB_PORT:-5173}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
