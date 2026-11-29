@@ -32,6 +32,8 @@ docker compose -f compose.yaml -f compose.apps.yaml up --build -d
 
 Compose starts PostgreSQL, waits for it to be healthy, starts the API, applies
 pending migrations automatically, and then starts the frontend.
+When both Compose files are used, PostgreSQL is available to the other
+containers as `db:5432` and is not published on a host port.
 
 - Web app: [http://localhost:5173](http://localhost:5173)
 - Admin dashboard: [http://localhost:5173/admin](http://localhost:5173/admin)
@@ -85,8 +87,10 @@ data, run `docker compose -f compose.yaml -f compose.apps.yaml down -v`.
 
 The web port defaults to `5173`. To use another local port, set
 `NAAPIT_WEB_PORT` in `.env`, for example `NAAPIT_WEB_PORT=5180`, and restart
-Compose. The API is published on `127.0.0.1:8080`; PostgreSQL is published on
-`127.0.0.1:5432` by the base Compose file.
+Compose. The API is published on `127.0.0.1:8080`. The full-app Compose setup does not
+publish PostgreSQL on the host. If you run only the base database Compose file
+for local development, PostgreSQL is published on `127.0.0.1:5432` by default;
+set `NAAPIT_DB_HOST_PORT` in `.env` to change that host port if needed.
 
 ## Running only PostgreSQL
 

@@ -6,7 +6,7 @@ services:
       POSTGRES_USER: naapit
       POSTGRES_PASSWORD: ${NAAPIT_DB_PASSWORD:?Set NAAPIT_DB_PASSWORD locally}
     ports:
-      - "127.0.0.1:5432:5432"
+      - "127.0.0.1:${NAAPIT_DB_HOST_PORT:-5432}:5432"
     volumes:
       - postgres:/var/lib/postgresql/data
     healthcheck:
