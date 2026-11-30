@@ -1,6 +1,17 @@
 services:
   db:
-    ports: !reset []
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: naapit
+      POSTGRES_USER: naapit
+      POSTGRES_PASSWORD: ${NAAPIT_DB_PASSWORD:-naapit_dev_pass}
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 4s
+      retries: 30
 
   api:
     build:
@@ -11,12 +22,12 @@ services:
       NAAPIT_DB_PORT: "5432"
       NAAPIT_DB_NAME: naapit
       NAAPIT_DB_USER: naapit
-      NAAPIT_DB_PASSWORD: ${NAAPIT_DB_PASSWORD:?Set NAAPIT_DB_PASSWORD in the root .env file}
+      NAAPIT_DB_PASSWORD: ${NAAPIT_DB_PASSWORD:-naapit_dev_pass}
       NAAPIT_DB_SSLMODE: disable
       NAAPIT_AUTO_MIGRATE: "true"
       NAAPIT_COOKIE_SECURE: "false"
     ports:
-      - "127.0.0.1:8080:8080"
+      - "8080:8080"
     depends_on:
       db:
         condition: service_healthy
@@ -37,8 +48,11 @@ services:
       context: .
       dockerfile: frontend/Dockerfile
     ports:
-      - "127.0.0.1:${NAAPIT_WEB_PORT:-5173}:80"
+      - "${NAAPIT_WEB_PORT:-3000}:80"
     depends_on:
       api:
         condition: service_healthy
     restart: unless-stopped
+
+volumes:
+  postgres:

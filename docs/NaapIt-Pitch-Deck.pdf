@@ -1,0 +1,806 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Times-Bold >>
+endobj
+4 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R 12 0 R 14 0 R] /Count 5 >>
+endobj
+5 0 obj
+<< /Length 2597 >>
+stream
+q
+0.961 0.945 0.910 rg
+0 0 792 612 re
+f
+Q
+q
+0.157 0.294 0.224 rg
+0 602 792 10 re
+f
+Q
+q
+0.600 0.478 0.325 rg
+48 536 56 3 re
+f
+Q
+BT
+/F2 10 Tf
+0.600 0.478 0.325 rg
+48 554 Td (ROUND 2 PROTOTYPE  |  NOVEMBER 2026) Tj
+ET
+BT
+/F4 52 Tf
+0.141 0.247 0.196 rg
+48 472 Td (NaapIt) Tj
+ET
+BT
+/F1 18 Tf
+0.145 0.173 0.145 rg
+48 430 Td (A Telugu-first, voice-assisted order book for independent tailors.) Tj
+ET
+BT
+/F1 13 Tf
+0.314 0.349 0.310 rg
+48 380 Td (Built to replace torn paper measurement notebooks with spoken Telugu or) Tj
+ET
+BT
+/F1 13 Tf
+0.314 0.349 0.310 rg
+48 360 Td (English order capture, a human-verified Review screen, Today due-date queues,) Tj
+ET
+BT
+/F1 13 Tf
+0.314 0.349 0.310 rg
+48 340 Td (and an exact cash/UPI payment ledger.) Tj
+ET
+q
+1.000 0.988 0.965 rg
+0.839 0.804 0.741 RG
+1 w
+48 92 220 175 re
+B
+Q
+q
+0.157 0.294 0.224 rg
+48 263 220 4 re
+f
+Q
+BT
+/F2 10 Tf
+0.600 0.478 0.325 rg
+64 236 Td (LOCAL VOICE + REVIEW) Tj
+ET
+BT
+/F1 11.5 Tf
+0.145 0.173 0.145 rg
+64 210 Td (Browser speech \(te-IN\) and) Tj
+ET
+BT
+/F1 11.5 Tf
+0.145 0.173 0.145 rg
+64 193 Td (keyboard dictation feed a) Tj
+ET
+BT
+/F1 11.5 Tf
+0.145 0.173 0.145 rg
+64 176 Td (deterministic parser. Tailors) Tj
+ET
+BT
+/F1 11.5 Tf
+0.145 0.173 0.145 rg
+64 159 Td (always verify measurements) Tj
+ET
+BT
+/F1 11.5 Tf
+0.145 0.173 0.145 rg
+64 142 Td (before saving.) Tj
+ET
+q
+1.000 0.988 0.965 rg
+0.839 0.804 0.741 RG
+1 w
+286 92 220 175 re
+B
+Q
+q
+0.157 0.294 0.224 rg
+286 263 220 4 re
+f
+Q
+BT
+/F2 10 Tf
+0.600 0.478 0.325 rg
+302 236 Td (ZERO SECRET KEYS) Tj
+ET
+BT
+/F1 11.5 Tf
+0.145 0.173 0.145 rg
+302 210 Td (Runs completely offline from) Tj
+ET
+BT
+/F1 11.5 Tf
+0.145 0.173 0.145 rg
+302 193 Td (paid LLM APIs. No OpenAI or) Tj
+ET
+BT
+/F1 11.5 Tf
+0.145 0.173 0.145 rg
+302 176 Td (Google key is needed to start,) Tj
+ET
+BT
+/F1 11.5 Tf
+0.145 0.173 0.145 rg
+302 159 Td (record orders, or manage) Tj
+ET
+BT
+/F1 11.5 Tf
+0.145 0.173 0.145 rg
+302 142 Td (payments.) Tj
+ET
+q
+1.000 0.988 0.965 rg
+0.839 0.804 0.741 RG
+1 w
+524 92 220 175 re
+B
+Q
+q
+0.157 0.294 0.224 rg
+524 263 220 4 re
+f
+Q
+BT
+/F2 10 Tf
+0.600 0.478 0.325 rg
+540 236 Td (ONE-COMMAND DOCKER) Tj
+ET
+BT
+/F1 11.5 Tf
+0.145 0.173 0.145 rg
+540 210 Td (PostgreSQL 17, Python FastAPI,) Tj
+ET
+BT
+/F1 11.5 Tf
+0.145 0.173 0.145 rg
+540 193 Td (and React 19 launch together) Tj
+ET
+BT
+/F1 11.5 Tf
+0.145 0.173 0.145 rg
+540 176 Td (via docker compose up --build) Tj
+ET
+BT
+/F1 11.5 Tf
+0.145 0.173 0.145 rg
+540 159 Td (on port 3000.) Tj
+ET
+q
+0.839 0.804 0.741 RG 1 w 48 56 m 744 56 l S
+Q
+BT
+/F1 10 Tf
+0.314 0.349 0.310 rg
+48 34 Td (github.com/vjaddepalli/naapit) Tj
+ET
+BT
+/F1 10 Tf
+0.314 0.349 0.310 rg
+718 34 Td (1 / 5) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 792 612] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F4 3 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 2424 >>
+stream
+q
+0.961 0.945 0.910 rg
+0 0 792 612 re
+f
+Q
+q
+0.157 0.294 0.224 rg
+0 604 792 8 re
+f
+Q
+BT
+/F2 10 Tf
+0.600 0.478 0.325 rg
+48 566 Td (PROBLEM & SOLUTION) Tj
+ET
+BT
+/F4 26 Tf
+0.141 0.247 0.196 rg
+48 534 Td (Paper registers lose measurements and money) Tj
+ET
+BT
+/F1 12.5 Tf
+0.314 0.349 0.310 rg
+48 508 Td (Built around how neighborhood ladies tailors actually take blouse orders.) Tj
+ET
+q
+0.839 0.804 0.741 RG 1 w 48 492 m 744 492 l S
+Q
+q
+1.000 0.988 0.965 rg
+0.839 0.804 0.741 RG
+1 w
+48 371 696 101 re
+B
+Q
+q
+0.600 0.478 0.325 rg
+48 371 4 101 re
+f
+Q
+BT
+/F2 12 Tf
+0.141 0.247 0.196 rg
+66 450 Td (Who faces this daily) Tj
+ET
+BT
+/F1 11.5 Tf
+0.145 0.173 0.145 rg
+66 430 Td (Independent ladies tailors and small boutique owners handling 5 to 30 custom blouse) Tj
+ET
+BT
+/F1 11.5 Tf
+0.145 0.173 0.145 rg
+66 413 Td (orders a day. Most work in Telugu or mixed Telugu-English and track measurements,) Tj
+ET
+BT
+/F1 11.5 Tf
+0.145 0.173 0.145 rg
+66 396 Td (delivery dates, and cash advances in paper notebooks.) Tj
+ET
+q
+1.000 0.988 0.965 rg
+0.839 0.804 0.741 RG
+1 w
+48 256 696 101 re
+B
+Q
+q
+0.600 0.478 0.325 rg
+48 256 4 101 re
+f
+Q
+BT
+/F2 12 Tf
+0.141 0.247 0.196 rg
+66 335 Td (Why paper and generic apps fail) Tj
+ET
+BT
+/F1 11.5 Tf
+0.145 0.173 0.145 rg
+66 315 Td (Paper registers smudge, tear, or get misplaced across cutting tables. Generic English) Tj
+ET
+BT
+/F1 11.5 Tf
+0.145 0.173 0.145 rg
+66 298 Td (billing apps force slow typing and miss garment-specific fields like bust, waist,) Tj
+ET
+BT
+/F1 11.5 Tf
+0.145 0.173 0.145 rg
+66 281 Td (shoulder, and length.) Tj
+ET
+q
+1.000 0.988 0.965 rg
+0.839 0.804 0.741 RG
+1 w
+48 124 696 118 re
+B
+Q
+q
+0.157 0.294 0.224 rg
+48 124 4 118 re
+f
+Q
+BT
+/F2 12 Tf
+0.141 0.247 0.196 rg
+66 220 Td (How NaapIt solves it) Tj
+ET
+BT
+/F1 11.5 Tf
+0.145 0.173 0.145 rg
+66 200 Td (Tailors dictate an order in Telugu, Roman Telugu, or English. NaapIt parses the) Tj
+ET
+BT
+/F1 11.5 Tf
+0.145 0.173 0.145 rg
+66 183 Td (transcript into structured blouse fields on a Review screen \(so nothing unverified is) Tj
+ET
+BT
+/F1 11.5 Tf
+0.145 0.173 0.145 rg
+66 166 Td (ever saved\), groups active work by Today in India time, and logs partial cash/UPI) Tj
+ET
+BT
+/F1 11.5 Tf
+0.145 0.173 0.145 rg
+66 149 Td (payments against each quote.) Tj
+ET
+q
+0.839 0.804 0.741 RG 1 w 48 52 m 744 52 l S
+Q
+BT
+/F1 10 Tf
+0.314 0.349 0.310 rg
+48 32 Td (NaapIt  |  Telugu-First Voice Order Book) Tj
+ET
+BT
+/F1 10 Tf
+0.314 0.349 0.310 rg
+718 32 Td (2 / 5) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 792 612] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F4 3 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 2192 >>
+stream
+q
+0.961 0.945 0.910 rg
+0 0 792 612 re
+f
+Q
+q
+0.157 0.294 0.224 rg
+0 604 792 8 re
+f
+Q
+BT
+/F2 10 Tf
+0.600 0.478 0.325 rg
+48 566 Td (WHO IT IS FOR) Tj
+ET
+BT
+/F4 26 Tf
+0.141 0.247 0.196 rg
+48 534 Td (Neighborhood tailors, starting in Telugu states) Tj
+ET
+BT
+/F1 12.5 Tf
+0.314 0.349 0.310 rg
+48 508 Td (High daily order volume, low tolerance for complex software.) Tj
+ET
+q
+0.839 0.804 0.741 RG 1 w 48 492 m 744 492 l S
+Q
+q
+1.000 0.988 0.965 rg
+0.839 0.804 0.741 RG
+1 w
+48 371 696 101 re
+B
+Q
+q
+0.157 0.294 0.224 rg
+48 371 4 101 re
+f
+Q
+BT
+/F2 12 Tf
+0.141 0.247 0.196 rg
+66 450 Td (Target users) Tj
+ET
+BT
+/F1 11.5 Tf
+0.145 0.173 0.145 rg
+66 430 Td (Solo master tailors, home-based blouse specialists, and 2-to-5 person neighborhood) Tj
+ET
+BT
+/F1 11.5 Tf
+0.145 0.173 0.145 rg
+66 413 Td (tailoring shops that need fast capture at the counter and clear due-date visibility at) Tj
+ET
+BT
+/F1 11.5 Tf
+0.145 0.173 0.145 rg
+66 396 Td (the sewing machine.) Tj
+ET
+q
+1.000 0.988 0.965 rg
+0.839 0.804 0.741 RG
+1 w
+48 273 696 84 re
+B
+Q
+q
+0.600 0.478 0.325 rg
+48 273 4 84 re
+f
+Q
+BT
+/F2 12 Tf
+0.141 0.247 0.196 rg
+66 335 Td (Beachhead market: Telangana & Andhra Pradesh) Tj
+ET
+BT
+/F1 11.5 Tf
+0.145 0.173 0.145 rg
+66 315 Td (Over 90 million Telugu speakers with tens of thousands of independent tailoring shops) Tj
+ET
+BT
+/F1 11.5 Tf
+0.145 0.173 0.145 rg
+66 298 Td (across Hyderabad, Vijayawada, Visakhapatnam, Warangal, and Tier-2/3 towns.) Tj
+ET
+q
+1.000 0.988 0.965 rg
+0.839 0.804 0.741 RG
+1 w
+48 158 696 101 re
+B
+Q
+q
+0.600 0.478 0.325 rg
+48 158 4 101 re
+f
+Q
+BT
+/F2 12 Tf
+0.141 0.247 0.196 rg
+66 237 Td (Broader opportunity across India) Tj
+ET
+BT
+/F1 11.5 Tf
+0.145 0.173 0.145 rg
+66 217 Td (More than 1.5 million independent tailoring and alteration shops nationwide. Once proven) Tj
+ET
+BT
+/F1 11.5 Tf
+0.145 0.173 0.145 rg
+66 200 Td (in Telugu, the same deterministic measurement parser and bilingual UI pattern extends) Tj
+ET
+BT
+/F1 11.5 Tf
+0.145 0.173 0.145 rg
+66 183 Td (cleanly to Hindi, Tamil, and Kannada.) Tj
+ET
+q
+0.839 0.804 0.741 RG 1 w 48 52 m 744 52 l S
+Q
+BT
+/F1 10 Tf
+0.314 0.349 0.310 rg
+48 32 Td (NaapIt  |  Telugu-First Voice Order Book) Tj
+ET
+BT
+/F1 10 Tf
+0.314 0.349 0.310 rg
+718 32 Td (3 / 5) Tj
+ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 792 612] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F4 3 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 2354 >>
+stream
+q
+0.961 0.945 0.910 rg
+0 0 792 612 re
+f
+Q
+q
+0.157 0.294 0.224 rg
+0 604 792 8 re
+f
+Q
+BT
+/F2 10 Tf
+0.600 0.478 0.325 rg
+48 566 Td (DEPENDENCIES & RESILIENCE) Tj
+ET
+BT
+/F4 26 Tf
+0.141 0.247 0.196 rg
+48 534 Td (No paid AI keys required to run the shop) Tj
+ET
+BT
+/F1 12.5 Tf
+0.314 0.349 0.310 rg
+48 508 Td (Designed so rising API prices or outages never halt order taking.) Tj
+ET
+q
+0.839 0.804 0.741 RG 1 w 48 492 m 744 492 l S
+Q
+q
+1.000 0.988 0.965 rg
+0.839 0.804 0.741 RG
+1 w
+48 371 696 101 re
+B
+Q
+q
+0.157 0.294 0.224 rg
+48 371 4 101 re
+f
+Q
+BT
+/F2 12 Tf
+0.141 0.247 0.196 rg
+66 450 Td (Voice capture & parsing stack) Tj
+ET
+BT
+/F1 11.5 Tf
+0.145 0.173 0.145 rg
+66 430 Td (Uses the browser Web Speech API \(te-IN\) and native Android/Windows keyboard dictation) Tj
+ET
+BT
+/F1 11.5 Tf
+0.145 0.173 0.145 rg
+66 413 Td (paired with our own deterministic parser \(shared/transcript.js\). There are zero) Tj
+ET
+BT
+/F1 11.5 Tf
+0.145 0.173 0.145 rg
+66 396 Td (per-order LLM or speech-to-text API charges.) Tj
+ET
+q
+1.000 0.988 0.965 rg
+0.839 0.804 0.741 RG
+1 w
+48 256 696 101 re
+B
+Q
+q
+0.600 0.478 0.325 rg
+48 256 4 101 re
+f
+Q
+BT
+/F2 12 Tf
+0.141 0.247 0.196 rg
+66 335 Td (What happens if voice or external services stop working) Tj
+ET
+BT
+/F1 11.5 Tf
+0.145 0.173 0.145 rg
+66 315 Td (If browser speech recognition is offline or unsupported, tailors switch seamlessly to) Tj
+ET
+BT
+/F1 11.5 Tf
+0.145 0.173 0.145 rg
+66 298 Td (phone keyboard dictation or direct manual entry on the same Review screen. All orders,) Tj
+ET
+BT
+/F1 11.5 Tf
+0.145 0.173 0.145 rg
+66 281 Td (measurements, and payments live in the shop database.) Tj
+ET
+q
+1.000 0.988 0.965 rg
+0.839 0.804 0.741 RG
+1 w
+48 141 696 101 re
+B
+Q
+q
+0.600 0.478 0.325 rg
+48 141 4 101 re
+f
+Q
+BT
+/F2 12 Tf
+0.141 0.247 0.196 rg
+66 220 Td (Application infrastructure) Tj
+ET
+BT
+/F1 11.5 Tf
+0.145 0.173 0.145 rg
+66 200 Td (Self-contained Python FastAPI backend, PostgreSQL 17 with Alembic migrations, and React) Tj
+ET
+BT
+/F1 11.5 Tf
+0.145 0.173 0.145 rg
+66 183 Td (19 frontend packaged with Docker Compose. Runs on any low-cost VPS or local shop PC with) Tj
+ET
+BT
+/F1 11.5 Tf
+0.145 0.173 0.145 rg
+66 166 Td (no vendor lock-in.) Tj
+ET
+q
+0.839 0.804 0.741 RG 1 w 48 52 m 744 52 l S
+Q
+BT
+/F1 10 Tf
+0.314 0.349 0.310 rg
+48 32 Td (NaapIt  |  Telugu-First Voice Order Book) Tj
+ET
+BT
+/F1 10 Tf
+0.314 0.349 0.310 rg
+718 32 Td (4 / 5) Tj
+ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 792 612] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F4 3 0 R >> >> /Contents 11 0 R >>
+endobj
+13 0 obj
+<< /Length 2275 >>
+stream
+q
+0.961 0.945 0.910 rg
+0 0 792 612 re
+f
+Q
+q
+0.157 0.294 0.224 rg
+0 604 792 8 re
+f
+Q
+BT
+/F2 10 Tf
+0.600 0.478 0.325 rg
+48 566 Td (LAUNCH PLAN) Tj
+ET
+BT
+/F4 26 Tf
+0.141 0.247 0.196 rg
+48 534 Td (Cluster onboarding to word-of-mouth growth) Tj
+ET
+BT
+/F1 12.5 Tf
+0.314 0.349 0.310 rg
+48 508 Td (Earning trust shop by shop before scaling subscriptions.) Tj
+ET
+q
+0.839 0.804 0.741 RG 1 w 48 492 m 744 492 l S
+Q
+q
+1.000 0.988 0.965 rg
+0.839 0.804 0.741 RG
+1 w
+48 371 696 101 re
+B
+Q
+q
+0.157 0.294 0.224 rg
+48 371 4 101 re
+f
+Q
+BT
+/F2 12 Tf
+0.141 0.247 0.196 rg
+66 450 Td (First 10 to 50 shops \(Direct field pilot\)) Tj
+ET
+BT
+/F1 11.5 Tf
+0.145 0.173 0.145 rg
+66 430 Td (Walk into dense tailoring markets in Hyderabad \(Ameerpet, Kukatpally, Secunderabad\) and) Tj
+ET
+BT
+/F1 11.5 Tf
+0.145 0.173 0.145 rg
+66 413 Td (set up shops in under 5 minutes in Telugu. Watch real counter handoffs to refine) Tj
+ET
+BT
+/F1 11.5 Tf
+0.145 0.173 0.145 rg
+66 396 Td (measurement defaults and due-date filters.) Tj
+ET
+q
+1.000 0.988 0.965 rg
+0.839 0.804 0.741 RG
+1 w
+48 256 696 101 re
+B
+Q
+q
+0.600 0.478 0.325 rg
+48 256 4 101 re
+f
+Q
+BT
+/F2 12 Tf
+0.141 0.247 0.196 rg
+66 335 Td (Organic referrals through tailor networks) Tj
+ET
+BT
+/F1 11.5 Tf
+0.145 0.173 0.145 rg
+66 315 Td (Tailors regularly share master cutters, embroidery karigars, and boutique referrals on) Tj
+ET
+BT
+/F1 11.5 Tf
+0.145 0.173 0.145 rg
+66 298 Td (WhatsApp. Clear order numbers and zero payment disputes make shop owners natural) Tj
+ET
+BT
+/F1 11.5 Tf
+0.145 0.173 0.145 rg
+66 281 Td (advocates.) Tj
+ET
+q
+1.000 0.988 0.965 rg
+0.839 0.804 0.741 RG
+1 w
+48 141 696 101 re
+B
+Q
+q
+0.600 0.478 0.325 rg
+48 141 4 101 re
+f
+Q
+BT
+/F2 12 Tf
+0.141 0.247 0.196 rg
+66 220 Td (Sustainable revenue model) Tj
+ET
+BT
+/F1 11.5 Tf
+0.145 0.173 0.145 rg
+66 200 Td (Keep single-device order book free to maximize adoption; charge Rs 199 to 299 per month) Tj
+ET
+BT
+/F1 11.5 Tf
+0.145 0.173 0.145 rg
+66 183 Td (for multi-device shop sync, automated cloud backups, and WhatsApp ready-for-pickup) Tj
+ET
+BT
+/F1 11.5 Tf
+0.145 0.173 0.145 rg
+66 166 Td (customer alerts.) Tj
+ET
+q
+0.839 0.804 0.741 RG 1 w 48 52 m 744 52 l S
+Q
+BT
+/F1 10 Tf
+0.314 0.349 0.310 rg
+48 32 Td (NaapIt  |  Telugu-First Voice Order Book) Tj
+ET
+BT
+/F1 10 Tf
+0.314 0.349 0.310 rg
+718 32 Td (5 / 5) Tj
+ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 792 612] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F4 3 0 R >> >> /Contents 13 0 R >>
+endobj
+15 0 obj
+<< /Type /Catalog /Pages 4 0 R >>
+endobj
+xref
+0 16
+0000000000 65535 f 
+0000000009 00000 n 
+0000000079 00000 n 
+0000000154 00000 n 
+0000000225 00000 n 
+0000000309 00000 n 
+0000002958 00000 n 
+0000003104 00000 n 
+0000005580 00000 n 
+0000005726 00000 n 
+0000007970 00000 n 
+0000008117 00000 n 
+0000010524 00000 n 
+0000010672 00000 n 
+0000013000 00000 n 
+0000013148 00000 n 
+trailer
+<< /Size 16 /Root 15 0 R >>
+startxref
+13198
+%%EOF
